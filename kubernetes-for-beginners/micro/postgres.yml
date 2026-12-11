@@ -1,0 +1,21 @@
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: db
+  labels:
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/component: db
+spec:
+  containers:
+    - name: postgres-container
+      image: postgres:13-alpine # As of 2026/12/12 worker node does not support scram sha 256 past postgres:13-alpine and will not authenticatee
+      env:
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: postgres
+      ports:
+        - containerPort: 5432
+          name: postgres-port

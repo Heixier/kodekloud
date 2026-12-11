@@ -1,0 +1,16 @@
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: votingapp-vote-pod
+  labels:
+   app.kubernetes.io/name: votingapp
+   app.kubernetes.io/component: vote
+spec:
+  containers:
+    - name: votingapp-vote-container
+      image: kodekloud/examplevotingapp_vote:v1
+      ports:
+        - containerPort: 80
+          name: vote-port
