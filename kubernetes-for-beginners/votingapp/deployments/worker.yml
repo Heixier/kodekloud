@@ -1,0 +1,20 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: worker
+  template:
+    metadata:
+      name: worker-pod
+      labels:
+        app.kubernetes.io/name: worker
+    spec:
+      containers:
+        - name: worker-container
+          image: kodekloud/examplevotingapp_worker:v1

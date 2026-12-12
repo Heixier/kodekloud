@@ -1,0 +1,25 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: result-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: votingapp
+      app.kubernetes.io/component: result
+  template:
+    metadata:
+      name: result-pod
+      labels:
+       app.kubernetes.io/name: votingapp
+       app.kubernetes.io/component: result
+    spec:
+      containers:
+        - name: votingapp-container
+          image: kodekloud/examplevotingapp_result:v1
+          ports:
+            - containerPort: 80
+              name: result-port
